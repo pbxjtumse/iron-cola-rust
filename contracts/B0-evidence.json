@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "architecture_baseline": "810e162",
+  "scope": "B0_FIXTURES_ONLY",
+  "product_implementation": "NOT_STARTED",
+  "external_release": "BLOCKED",
+  "controls": [
+    {"id":"B0-01", "evidence":"docs/engineering.md"},
+    {"id":"B0-02", "evidence":"scripts/cold_candidate.py"},
+    {"id":"B0-03", "evidence":"scripts/check_architecture.py"},
+    {"id":"B0-04", "evidence":".github/workflows/b0.yml"},
+    {"id":"B0-05", "evidence":"scripts/cold_candidate.py"},
+    {"id":"B0-06", "evidence":"README.md"}
+  ]
+}
