@@ -86,6 +86,26 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported evidence promotion"):
             check_evidence(self.root)
 
+    def test_coordinated_id_deletion_denied(self):
+        for name in ("capability-baseline.json", "capability-status.json"):
+            p = self.root / "contracts" / name
+            data = json.loads(p.read_text())
+            if name == "capability-baseline.json":
+                data["capability_ids"].remove("EXT-007")
+            else:
+                del data["status"]["EXT-007"]
+            p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "platform capability lock drift"):
+            check_evidence(self.root)
+
+    def test_false_product_evidence_denied(self):
+        p = self.root / "contracts/capability-status.json"
+        data = json.loads(p.read_text())
+        data["implementation_evidence"].append({"capability_id": "EXC-003", "passed": 10})
+        p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "unsupported product evidence promotion"):
+            check_evidence(self.root)
+
     def compile(self, *args):
         env = os.environ | {"CARGO_TARGET_DIR": str(self.root / "own-target")}
         return subprocess.run(["cargo", *args], cwd=self.root, env=env,

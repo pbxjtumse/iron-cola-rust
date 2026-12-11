@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the real Cargo package graph and public rustdoc inventory of B0."""
 import argparse
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -11,6 +12,7 @@ import sys
 LEAF = "iron-cola-b0-leaf-probe"
 FACADE = "iron-cola-b0-facade-probe"
 ROOT = Path(__file__).resolve().parents[1]
+CAPABILITY_LOCK_SHA256 = "c128b2a587c66087cfb77f60da3b9d1f7b5ffcea2c5b9e93893f67fcb468c429"
 
 
 def require(ok, msg):
@@ -32,6 +34,17 @@ def project_edge(dep):
 
 
 def check_evidence(root):
+    lock = (root / "contracts/capability-baseline.json").read_bytes()
+    require(hashlib.sha256(lock).hexdigest() == CAPABILITY_LOCK_SHA256,
+            "platform capability lock drift")
+    baseline = json.loads(lock)
+    ids = baseline["capability_ids"]
+    status = json.loads((root / "contracts/capability-status.json").read_text())
+    require(len(set(ids)) == len(ids) == 92
+            and status["architecture_commit"] == baseline["architecture_commit"]
+            and set(status["status"]) == set(ids), "platform capability scope drift")
+    require(set(status["status"].values()) == {"NOT_STARTED"}
+            and status["implementation_evidence"] == [], "unsupported product evidence promotion")
     evidence = json.loads((root / "contracts/B0-evidence.json").read_text())
     require(evidence["architecture_baseline"] == "810e162"
             and evidence["scope"] == "B0_FIXTURES_ONLY"
@@ -124,6 +137,7 @@ def main():
     args = cli.parse_args()
     try:
         check_evidence(args.root)
+        print("capability ledger: 92 pinned platform IDs; no product acceptance")
         print(f"architecture: {check_graph(args.root)} platform/feature graphs verified")
         if args.doc_dir:
             print(f"public inventory: {check_api(args.root, args.doc_dir)} crate surfaces verified")

@@ -25,4 +25,4 @@ python3 scripts/cold_candidate.py --out target/b0-evidence
 
 ## 测试边界
 
-B0 控制项只记录在 `contracts/B0-evidence.json`，不把 B5–B8 能力冒充已有实现。解析矩阵不代表实际在 Windows/macOS 运行了远端 CI；本地与 Linux Actions 证据分别记录。CLIs、真实后端和各未来 adapter 独立 MSRV 仍需各自验收。在审阅还未完成及没有实际 Actions 回执时，不标远端通过。
+B0 控制项在 `contracts/B0-evidence.json`。`contracts/capability-baseline.json` 只保存固定平台提交、原目录文件 SHA-256 与 92 个 ID，不复制规范正文；`capability-status.json` 保持产品未开工，CI 拒绝删号及自报证据。后续只有明确批准的能力阶段才能接入真实 crate/API、测试、候选制品与 CI 证据。解析矩阵不代表实际在 Windows/macOS 运行了远端 CI；本地与 Linux Actions 证据分别记录。CLIs、真实后端和各未来 adapter 独立 MSRV 仍需各自验收。在审阅还未完成及没有实际 Actions 回执时，不标远端通过。
