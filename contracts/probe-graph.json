@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "members": {
+    "iron-cola-b0-leaf-probe": {"version": "0.0.0-b0.1", "edges": [], "features": {}},
+    "iron-cola-b0-facade-probe": {
+      "version": "0.0.0-b0.1",
+      "edges": [{"name": "iron-cola-b0-leaf-probe", "alias": "leaf_probe", "kind": "normal",
+                  "target": null, "optional": true, "features": [], "uses_default_features": false}],
+      "features": {"default": [], "leaf": ["dep:leaf_probe"]}
+    }
+  },
+  "public_items": {
+    "iron_cola_b0_leaf_probe": {"struct.Probe.html": ["marker", "new"]},
+    "iron_cola_b0_facade_probe": {"struct.Probe.html": ["marker", "new"]}
+  },
+  "resolver_platforms": ["x86_64-unknown-linux-gnu", "aarch64-apple-darwin", "x86_64-pc-windows-msvc"]
+}
